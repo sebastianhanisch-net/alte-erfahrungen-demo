@@ -54,6 +54,7 @@ Alle Zahlen: 30 Hallen, je Halle der Median aus 9 Läufen (`tools/aer_erzeugen.p
 * Die Änderung und (für „neu belohnt“) das neue Ziel werden als bekannt vorausgesetzt.
 * Die Achsen (α, k, Herkunft, ε) sind nur für M = 10 000 gemessen, beim nahen Ziel nur ein Teil davon, beim Regal keine.
 * Beim nahen Ziel hängt der Vorteil von „neu belohnt“ an der Schrittweite.
+* Beim neuen Regal ist je Halle nur ein zusätzliches Regal gemessen. Der kürzeste Weg bleibt dabei in 26 von 30 Hallen gleich lang.
 
 ## Befunde und Korrekturen gegenüber dem Plan
 

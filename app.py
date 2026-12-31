@@ -153,6 +153,7 @@ st.markdown(
 | **Alte und neue Schritte sind gleich viel wert** | Gezogen wird gleichmäßig. Alte Schritte nach Alter verwerfen oder gewichten ist nicht gebaut. | [DQN](https://sebastianhanisch-dqn-demo.streamlit.app/), [Zielnetz](https://sebastianhanisch-zielnetz-demo.streamlit.app/) zeigen den Speicher mit Netz |
 | **Gelernt wird aus Schritten, nicht aus einem Modell** | Ein veraltetes **Modell** der Halle ist eine verwandte Frage. | [Dyna-Q](https://sebastianhanisch-dyna-q-demo.streamlit.app/) |
 | **Kleine Halle** | 10 × 10 Felder, Rutschen mit p = 0,1, α = 0,5, k = 4. Für andere Größen und andere Störungen ist nichts gemessen. | - |
+| **Ein neues Regal** | Je Halle ist nur ein zusätzliches Regal gemessen. Der kürzeste Weg bleibt dabei in 26 von 30 Hallen gleich lang. | - |
 """
 )
 

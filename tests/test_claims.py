@@ -7,6 +7,8 @@ import pytest
 import aer_constants as C
 import aer_evaluation as ev
 import aer_messung as M
+import aer_welten as W
+from aer_change import kuerzester_weg
 
 README = (Path(__file__).resolve().parent.parent / "README.md").read_text(encoding="utf-8")
 D = ev.daten()
@@ -118,3 +120,15 @@ def test_presets_im_readme():
         a = ev.analyse(ev.Settings(preset["aenderung"], preset["m"], preset["halle"]))
         assert zahlen.split(") ")[1] == " / ".join(ev.ganz(v) for v in a.schritte.values())
         im_readme(f"„{name}“ {zahlen}")
+
+
+def test_neues_regal_verlaengert_den_weg_meist_nicht():
+    """README und App: ein zusätzliches Regal je Halle, der kürzeste Weg bleibt in 26 von 30 Hallen gleich lang."""
+    laenger = []
+    for h in range(W.HALLEN):
+        w = W.halle(h)
+        laenger.append(len(kuerzester_weg(W.aendern(w, "regal"))) - len(kuerzester_weg(w)))
+    assert (len(laenger), sum(d == 0 for d in laenger)) == (30, 26)
+    app = (Path(__file__).resolve().parent.parent / "app.py").read_text(encoding="utf-8")
+    im_readme("in 26 von 30 Hallen gleich lang")
+    assert "in 26 von 30 Hallen gleich lang" in app
